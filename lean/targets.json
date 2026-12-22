@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "c44fce94ae284e1dc7eca044bcfa1748dbe8d0e8ae84ec1ea29b422fdc497e08",
-      "source": {
-        "revision": "62bb1729efc7e8ac0c0a4b30ec786014b1473d01",
-        "path": "README.md",
-        "sha256": "9d4ff5617aea220fbd8a3e08c7ea1adfdc48ab82bbcfe6d7b526d085ad9b9bc2",
-        "authors": [
-          "Fangyuan Lin"
-        ],
-        "locator": "Page 3, Section 1.1, sentence after Figure 1 on subdividing an edge",
-        "prior_credit": "Fangyuan Lin states this in Section 1.1 of the selected edition to explain why only reduced trees are considered. Steven N. Evans and Daniel Lanoue made the same observation in Section 1.2 of their 2015 paper, where they note that subdividing an edge leaves the law of the random length sequence unchanged."
-      },
       "reading": {
         "en": {
           "statement": "Let $T$ be a finite tree with positive edge lengths. Replace an edge $uv$ of length $\\ell$ by a path $u=x_0,x_1,\\dots,x_k,x_{k+1}=v$ through $k\\ge 1$ new vertices whose edges have positive lengths $c_0,\\dots,c_k$ with $c_0+\\dots+c_k=\\ell$. Then for every set $A$ of leaves of $T$, the span length $w(A)$ in the new tree equals $w_T(A)$.",
@@ -35,7 +23,43 @@
           "title": "细分加权树的一条边不改变张成长度",
           "value": "这一说明正是重构问题只针对没有度为二顶点的树提出的原因。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The new path has at least one new vertex. Sets with at most one leaf have span length zero in both trees. A tree with a single edge becomes a path whose two ends are still the only leaves.",
+        "correspondence": {
+          "conclusion": "Every set of leaves of the original tree has the same span length in the subdivided tree as in the original tree.",
+          "correspondence": "The shorter edges are the path edges with lengths c zero to c k, which are positive and add up to the length of the subdivided edge; every other edge keeps its length. The conclusion compares span lengths for every set of leaves of the original tree.",
+          "definitions": "subdivide G k u v removes the edge from u to v and adds the path through pathVertex positions zero to k plus one, which are u, the new vertices m to m plus k minus one, and v. spanLength adds len over the edges whose deletion leaves two vertices of the set unreachable from each other. leafSet G is the set of vertices with exactly one neighbour.",
+          "hypotheses": "G is a finite tree with positive edge lengths, the edge from u to v is replaced by a path through at least one new vertex, the path edges have positive lengths adding up to the length of the replaced edge, and every other edge keeps its length.",
+          "reviewer": "site-review-vmk0_Tlaeamm7A7LQTdDK1AuhFgQJlsmLbq1b9IB4xA",
+          "scope": "All finite trees with positive edge lengths, every edge and every number of new vertices from one upward.",
+          "source_statement": "Page 3, Section 1.1, sentence after Figure 1 on subdividing an edge: Subdividing an edge into shorter edges does not change any span length."
+        },
+        "dependencies": "Mathlib with file-scope definitions of leaves, span lengths, leaf listings, length records and the length law of a tree on a finite vertex set, reduced weighted trees, isomorphisms of weighted trees, the subdivision of an edge and the tree of Example 1.1.",
+        "domains": "The original tree has vertex set Fin m; the subdivided tree has vertex set Fin of m plus k, with the original vertices embedded by Fin.castAdd and the new vertices numbered from m. Lengths are real.",
+        "evidence": {
+          "audit_sha256": "eb266afe6dbf9fc25a8abc9a5c924776003c1f5b306b18b82f0bd20cf3675252",
+          "owner_pull_request": 1,
+          "proposal_sha256": "65378474b5a6d6c1a2f999d19cbee0753dfb2caa643cf134542b0d6a50a0941d"
+        },
+        "nonvacuity": "Every tree with positive edge lengths and at least one edge satisfies the hypotheses, for example a single edge of length two subdivided once into two edges of length one.",
+        "preparer": "site-publication-62bb1729efc7e8ac0c0a4b30ec786014b1473d01",
+        "reviewer": "site-review-vmk0_Tlaeamm7A7LQTdDK1AuhFgQJlsmLbq1b9IB4xA",
+        "source_sha256": "9d4ff5617aea220fbd8a3e08c7ea1adfdc48ab82bbcfe6d7b526d085ad9b9bc2",
+        "target_digest": "c44fce94ae284e1dc7eca044bcfa1748dbe8d0e8ae84ec1ea29b422fdc497e08"
+      },
+      "source": {
+        "authors": [
+          "Fangyuan Lin"
+        ],
+        "locator": "Page 3, Section 1.1, sentence after Figure 1 on subdividing an edge",
+        "path": "README.md",
+        "prior_credit": "Fangyuan Lin states this in Section 1.1 of the selected edition to explain why only reduced trees are considered. Steven N. Evans and Daniel Lanoue made the same observation in Section 1.2 of their 2015 paper, where they note that subdividing an edge leaves the law of the random length sequence unchanged.",
+        "revision": "62bb1729efc7e8ac0c0a4b30ec786014b1473d01",
+        "sha256": "9d4ff5617aea220fbd8a3e08c7ea1adfdc48ab82bbcfe6d7b526d085ad9b9bc2"
+      },
+      "state": "ready",
+      "target_digest": "c44fce94ae284e1dc7eca044bcfa1748dbe8d0e8ae84ec1ea29b422fdc497e08"
     }
   }
 }

@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty and singleton leaf sets give zero; the shortest nontrivial subdivision inserts one vertex and replaces an edge by two edges.",
+      "clause": "source-claim",
+      "conclusion": "An untouched edge separates the same old leaves as before. Every replacement edge separates the same pairs as the replaced edge, so its contribution is replaced by the sum of the lengths.",
+      "definitions": "The old vertices embed into the enlarged finite vertex set; the replaced edge is removed and pathVertex lists the endpoints and exactly k distinct inserted vertices.",
+      "dependencies": "The exact Mathlib target compiled at trust zero with Lean 4.35.0, warnings as errors, and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The old edge lengths and replacement lengths are positive, the replacement lengths sum to the original edge length, and all untouched edges retain their lengths.",
+      "nonvacuity": "A single edge of length three subdivided into edges of lengths one and two has span three for its two old leaves and zero for each singleton.",
+      "quantifiers": "All finite weighted trees, all adjacent vertex pairs, any positive number of new vertices, and every subset of the original leaves are allowed.",
+      "scope_and_credit": "Lin page 3 states the preservation assertion, and the original Evans and Lanoue arXiv 1506.01091v1 Section 1.2 and Figure 1.1 describe the same obstruction. Both statements retain total length.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "65378474b5a6d6c1a2f999d19cbee0753dfb2caa643cf134542b0d6a50a0941d",
+  "repository": "lean4human/L4H-20261222-050314-969A-EdgeSubdivisionPreservesSpanLengths",
+  "reviewer_operation": "site-review-vmk0_Tlaeamm7A7LQTdDK1AuhFgQJlsmLbq1b9IB4xA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All finite weighted trees, all adjacent vertex pairs, any positive number of new vertices, and every subset of the original leaves are allowed. The old vertices embed into the enlarged finite vertex set; the replaced edge is removed and pathVertex lists the endpoints and exactly k distinct inserted vertices. The old edge lengths and replacement lengths are positive, the replacement lengths sum to the original edge length, and all untouched edges retain their lengths. An untouched edge separates the same old leaves as before. Every replacement edge separates the same pairs as the replaced edge, so its contribution is replaced by the sum of the lengths. Empty and singleton leaf sets give zero; the shortest nontrivial subdivision inserts one vertex and replaces an edge by two edges. A single edge of length three subdivided into edges of lengths one and two has span three for its two old leaves and zero for each singleton. The exact Mathlib target compiled at trust zero with Lean 4.35.0, warnings as errors, and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Lin page 3 states the preservation assertion, and the original Evans and Lanoue arXiv 1506.01091v1 Section 1.2 and Figure 1.1 describe the same obstruction. Both statements retain total length.",
+  "source_digest": "9d4ff5617aea220fbd8a3e08c7ea1adfdc48ab82bbcfe6d7b526d085ad9b9bc2",
+  "target_id": "proposition"
+}
