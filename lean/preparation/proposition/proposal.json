@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Subdividing an edge into shorter edges does not change any span length.",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (m k : ℕ) (G : SimpleGraph (Fin m)) (len : Sym2 (Fin m) → ℝ) (u v : Fin m)\n    (c : ℕ → ℝ) (len' : Sym2 (Fin (m + k)) → ℝ),\n    G.IsTree → (∀ e ∈ G.edgeSet, 0 < len e) → G.Adj u v → 1 ≤ k →\n    (∀ i ≤ k, 0 < c i) → ∑ i ∈ Finset.range (k + 1), c i = len s(u, v) →\n    (∀ a b, G.Adj a b → s(a, b) ≠ s(u, v) →\n      len' s(Fin.castAdd k a, Fin.castAdd k b) = len s(a, b)) →\n    (∀ i ≤ k, len' s(pathVertex k u v i, pathVertex k u v (i + 1)) = c i) →\n    ∀ A ⊆ leafSet G, spanLength (subdivide G k u v) len' (A.image (Fin.castAdd k)) =\n      spanLength G len A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-62bb1729efc7e8ac0c0a4b30ec786014b1473d01",
+  "reading": {
+    "en": {
+      "contribution": "Lean statement for an explicit subdivision of one edge of a tree on Fin m into a path through k new vertices, covering every set of leaves of the original tree.",
+      "credit": "Fangyuan Lin states this in Section 1.1 of the selected edition to explain why only reduced trees are considered. Steven N. Evans and Daniel Lanoue made the same observation in Section 1.2 of their 2015 paper, where they note that subdividing an edge leaves the law of the random length sequence unchanged.",
+      "motivation": "The remark is the reason the reconstruction question is posed only for trees without vertices of degree two.",
+      "statement": "Let $T$ be a finite tree with positive edge lengths. Replace an edge $uv$ of length $\\ell$ by a path $u=x_0,x_1,\\dots,x_k,x_{k+1}=v$ through $k\\ge 1$ new vertices whose edges have positive lengths $c_0,\\dots,c_k$ with $c_0+\\dots+c_k=\\ell$. Then for every set $A$ of leaves of $T$, the span length $w(A)$ in the new tree equals $w_T(A)$.",
+      "title": "Subdividing an edge of a weighted tree preserves span lengths"
+    },
+    "zh": {
+      "contribution": "Lean 命题针对 Fin m 上树的一条边经 k 个新顶点细分成路径的显式构造，涵盖原树的每个叶子集合。",
+      "credit": "Fangyuan Lin 在本版第 1.1 节陈述这一点，用以说明为何只考虑约化树。Steven N. Evans 与 Daniel Lanoue 在其 2015 年论文第 1.2 节作了同样的观察，指出细分一条边不改变随机长度序列的分布。",
+      "motivation": "这一说明正是重构问题只针对没有度为二顶点的树提出的原因。",
+      "statement": "设 $T$ 是边长为正的有限树。把长度为 $\\ell$ 的边 $uv$ 替换为经过 $k\\ge 1$ 个新顶点的路径 $u=x_0,x_1,\\dots,x_k,x_{k+1}=v$，其各边长度 $c_0,\\dots,c_k$ 为正且 $c_0+\\dots+c_k=\\ell$。则对 $T$ 的任一叶子集合 $A$，新树中的张成长度 $w(A)$ 等于 $w_T(A)$。",
+      "title": "细分加权树的一条边不改变张成长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-050314-969A-EdgeSubdivisionPreservesSpanLengths",
+  "review_scope": {
+    "boundary_cases": "The new path has at least one new vertex. Sets with at most one leaf have span length zero in both trees. A tree with a single edge becomes a path whose two ends are still the only leaves.",
+    "correspondence": {
+      "conclusion": "Every set of leaves of the original tree has the same span length in the subdivided tree as in the original tree.",
+      "correspondence": "The shorter edges are the path edges with lengths c zero to c k, which are positive and add up to the length of the subdivided edge; every other edge keeps its length. The conclusion compares span lengths for every set of leaves of the original tree.",
+      "definitions": "subdivide G k u v removes the edge from u to v and adds the path through pathVertex positions zero to k plus one, which are u, the new vertices m to m plus k minus one, and v. spanLength adds len over the edges whose deletion leaves two vertices of the set unreachable from each other. leafSet G is the set of vertices with exactly one neighbour.",
+      "hypotheses": "G is a finite tree with positive edge lengths, the edge from u to v is replaced by a path through at least one new vertex, the path edges have positive lengths adding up to the length of the replaced edge, and every other edge keeps its length.",
+      "reviewer": "site-review-vmk0_Tlaeamm7A7LQTdDK1AuhFgQJlsmLbq1b9IB4xA",
+      "scope": "All finite trees with positive edge lengths, every edge and every number of new vertices from one upward.",
+      "source_statement": "Page 3, Section 1.1, sentence after Figure 1 on subdividing an edge: Subdividing an edge into shorter edges does not change any span length."
+    },
+    "dependencies": "Mathlib with file-scope definitions of leaves, span lengths, leaf listings, length records and the length law of a tree on a finite vertex set, reduced weighted trees, isomorphisms of weighted trees, the subdivision of an edge and the tree of Example 1.1.",
+    "domains": "The original tree has vertex set Fin m; the subdivided tree has vertex set Fin of m plus k, with the original vertices embedded by Fin.castAdd and the new vertices numbered from m. Lengths are real.",
+    "nonvacuity": "Every tree with positive edge lengths and at least one edge satisfies the hypotheses, for example a single edge of length two subdivided once into two edges of length one.",
+    "preparer": "site-publication-62bb1729efc7e8ac0c0a4b30ec786014b1473d01",
+    "reviewer": "site-review-vmk0_Tlaeamm7A7LQTdDK1AuhFgQJlsmLbq1b9IB4xA",
+    "source_sha256": "9d4ff5617aea220fbd8a3e08c7ea1adfdc48ab82bbcfe6d7b526d085ad9b9bc2",
+    "target_digest": "c44fce94ae284e1dc7eca044bcfa1748dbe8d0e8ae84ec1ea29b422fdc497e08"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Fangyuan Lin"
+    ],
+    "locator": "Page 3, Section 1.1, sentence after Figure 1 on subdividing an edge",
+    "path": "README.md",
+    "prior_credit": "Fangyuan Lin states this in Section 1.1 of the selected edition to explain why only reduced trees are considered. Steven N. Evans and Daniel Lanoue made the same observation in Section 1.2 of their 2015 paper, where they note that subdividing an edge leaves the law of the random length sequence unchanged.",
+    "revision": "62bb1729efc7e8ac0c0a4b30ec786014b1473d01",
+    "sha256": "9d4ff5617aea220fbd8a3e08c7ea1adfdc48ab82bbcfe6d7b526d085ad9b9bc2"
+  },
+  "source_digest": "9d4ff5617aea220fbd8a3e08c7ea1adfdc48ab82bbcfe6d7b526d085ad9b9bc2",
+  "sources": {
+    "README.md": {
+      "sha256": "9d4ff5617aea220fbd8a3e08c7ea1adfdc48ab82bbcfe6d7b526d085ad9b9bc2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Classical\n\n/-- The leaves of a graph on `Fin m`: the vertices with exactly one neighbour. -/\nnoncomputable def leafSet {m : ℕ} (G : SimpleGraph (Fin m)) : Finset (Fin m) :=\n  Finset.univ.filter fun v => (G.neighborSet v).ncard = 1\n\n/-- The span length of a vertex set `A`: the total length of the edges `e` of `G` such that\n`A` meets both components of `G` with `e` deleted, that is, the length of the smallest\nsubtree containing `A`. It is zero when `A` has at most one vertex. -/\nnoncomputable def spanLength {m : ℕ} (G : SimpleGraph (Fin m)) (len : Sym2 (Fin m) → ℝ)\n    (A : Finset (Fin m)) : ℝ :=\n  ∑ e ∈ Finset.univ.filter (fun e : Sym2 (Fin m) =>\n      e ∈ G.edgeSet ∧ ∃ a ∈ A, ∃ b ∈ A, ¬ (G.deleteEdges {e}).Reachable a b), len e\n\n/-- `W k` for a listing `f` of the leaves: the span length of the first `k` listed leaves. -/\nnoncomputable def spanAfter {m n : ℕ} (G : SimpleGraph (Fin m)) (len : Sym2 (Fin m) → ℝ)\n    (f : Fin n → Fin m) (k : ℕ) : ℝ :=\n  spanLength G len ((Finset.univ.filter fun i : Fin n => i.val < k).image f)\n\n/-- The record `(W 2, ..., W n)` of a listing `f` of the `n` leaves, as a list of length `n - 1`. -/\nnoncomputable def lengthRecord {m n : ℕ} (G : SimpleGraph (Fin m)) (len : Sym2 (Fin m) → ℝ)\n    (f : Fin n → Fin m) : List ℝ :=\n  List.ofFn fun j : Fin (n - 1) => spanAfter G len f (j.val + 2)\n\n/-- The listings of the leaves in some order: the injective maps from `Fin n` to the leaves,\nwhere `n` is the number of leaves. -/\nnoncomputable def leafListings {m : ℕ} (G : SimpleGraph (Fin m)) :\n    Finset (Fin (leafSet G).card → Fin m) :=\n  Finset.univ.filter fun f => Function.Injective f ∧ ∀ i, f i ∈ leafSet G\n\n/-- The length law: the probability that a uniformly random listing of the leaves produces\nthe record `x`. This is the joint distribution of `(W 2, ..., W n)`. -/\nnoncomputable def lengthLaw {m : ℕ} (G : SimpleGraph (Fin m)) (len : Sym2 (Fin m) → ℝ)\n    (x : List ℝ) : ℝ :=\n  (((leafListings G).filter fun f => lengthRecord G len f = x).card : ℝ) /\n    ((leafListings G).card : ℝ)\n\n/-- Position `i` on the path that replaces the edge from `u` to `v` when `k` new vertices are\ninserted: `u` at position zero, the new vertex `m + (i - 1)` at positions one to `k`, and `v`\nat position `k + 1` and beyond. -/\ndef pathVertex {m : ℕ} (k : ℕ) (u v : Fin m) (i : ℕ) : Fin (m + k) :=\n  if h₀ : i = 0 then Fin.castAdd k u\n  else if hk : i ≤ k then Fin.natAdd m ⟨i - 1, by omega⟩\n  else Fin.castAdd k v\n\n/-- The graph obtained from `G` by replacing its edge from `u` to `v` with a path through `k`\nnew vertices. The original vertices are embedded by `Fin.castAdd k`. -/\ndef subdivide {m : ℕ} (G : SimpleGraph (Fin m)) (k : ℕ) (u v : Fin m) :\n    SimpleGraph (Fin (m + k)) :=\n  SimpleGraph.fromEdgeSet\n    ({e | ∃ a b, G.Adj a b ∧ s(a, b) ≠ s(u, v) ∧ e = s(Fin.castAdd k a, Fin.castAdd k b)} ∪\n      {e | ∃ i ≤ k, e = s(pathVertex k u v i, pathVertex k u v (i + 1))})\n\n/-- Subdividing an edge of a tree into shorter edges leaves the span length of every set of\nleaves unchanged. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m k : ℕ) (G : SimpleGraph (Fin m)) (len : Sym2 (Fin m) → ℝ) (u v : Fin m)\n    (c : ℕ → ℝ) (len' : Sym2 (Fin (m + k)) → ℝ),\n    G.IsTree → (∀ e ∈ G.edgeSet, 0 < len e) → G.Adj u v → 1 ≤ k →\n    (∀ i ≤ k, 0 < c i) → ∑ i ∈ Finset.range (k + 1), c i = len s(u, v) →\n    (∀ a b, G.Adj a b → s(a, b) ≠ s(u, v) →\n      len' s(Fin.castAdd k a, Fin.castAdd k b) = len s(a, b)) →\n    (∀ i ≤ k, len' s(pathVertex k u v i, pathVertex k u v (i + 1)) = c i) →\n    ∀ A ⊆ leafSet G, spanLength (subdivide G k u v) len' (A.image (Fin.castAdd k)) =\n      spanLength G len A\n",
+    "state": "preparing",
+    "target_digest": "c44fce94ae284e1dc7eca044bcfa1748dbe8d0e8ae84ec1ea29b422fdc497e08"
+  },
+  "target_id": "proposition"
+}
